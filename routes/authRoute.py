@@ -10,3 +10,7 @@ def login():
 @auth_bp.route("/register", methods=["POST"])
 def register():
     return Auth.register()
+
+@auth_bp.route('/logout', methods=["POST"])
+def logout():
+    return Auth.logout()

@@ -3,7 +3,7 @@ from db import db
 from models.user import User
 from helper.helpers import Helper
 from schemas.user_schema import UserSchema
-from flask_jwt_extended import create_access_token
+from flask_jwt_extended import create_access_token,get_jwt,jwt_required
 
 helper_obj = Helper()
 user_schema = UserSchema()
@@ -61,3 +61,11 @@ class Auth:
             return jsonify({"errors":err.args[0]}), 500
         
         return jsonify({'status':'success','data':user_schema.dump(new_user)}), 201
+    
+    @staticmethod
+    @jwt_required()
+    def logout():
+        blacklist = set()
+        jti = get_jwt()["jti"]
+        blacklist.add(jti)
+        return jsonify({'status':'success','msg':'Successfully logged out'}), 200
